@@ -1,0 +1,13 @@
+# 本地笔记/临时文件
+*.docx
+~$*
+测试.py
+test.ipynb
+*.bad
+logs/
+# 系统/编辑器
+.vscode/
+__pycache__/
+*.pyc
+.DS_Store
+.github/
