@@ -11,7 +11,7 @@
 | ODS | WZ_ODS_*（全 VARCHAR 贴源） | 同上 |
 | DWD | WZ_DWD_SALES（双 JOIN 宽表 + 现算毛利）/ RETURN / PURCHASE | 43883 / 442 / 5759 |
 | DWS | WZ_DWS_STORE_DAY / PRODUCT_DAY / RETURN_DAY | 店×日 / 款×日 / 日 |
-| ADS | WZ_ADS_STORE_RANK / TOP3_PRODUCT / MONTH_TREND | 4 / 12 / 月份数 |
+| ADS | WZ_ADS_STORE_RANK / TOP3_PRODUCT / MONTH_SALES | 4 / 12 / 月份数 |
 
 ## 本地运行（clone 后从头跑通）
 
@@ -98,6 +98,9 @@ SELECT (SELECT SUM(SALES_QTY) FROM WZ_SHOE.WZ_DWS_STORE_DAY),
 
 ## 踩坑记录
 
-详见 `outputs/` 下的知识清单与任务卡，以及 README 末尾的「设计要点」。
-典型坑：`IF NOT EXISTS` 不更新已有表结构、手动提交模式下未 COMMIT 会占锁报 -6407、
-INSERT 不带列清单时按位置匹配（列名拼错也照插）、GROUP BY 漏列导致主键冲突。
+完整排查过程见[达梦数仓踩坑手册](outputs/踩坑手册-达梦数仓.md)和[FineBI 可视化踩坑手册](outputs/踩坑手册-FineBI可视化.md)；指标口径见[指标口径表](outputs/指标口径表.md)；阶段任务卡见 [`outputs/`](outputs/)。
+
+- `IF NOT EXISTS` 只跳过已存在的表，不更新主键或字段；请查实际表结构。
+- 手动提交模式下，未结束的事务可能持锁，导致其他会话执行 DDL 时超时（`-6407`）。
+- `INSERT ... SELECT` 按位置填入目标列。显式写出目标列清单，并逐项核对顺序。
+- 汇总粒度要和目标主键对齐。例如按「门店 + 日期 + 店名」分组时，同店同日若有多种店名，可能产生主键相同的多行。

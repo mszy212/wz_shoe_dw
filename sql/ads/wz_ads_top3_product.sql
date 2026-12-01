@@ -8,10 +8,10 @@ select * from(
     select
         store_id,
         max(store_name),
-        row_number () over (partition by store_id order by MAX(amount) desc) as rank_in_store,
+        row_number () over (partition by store_id order by SUM(amount) desc) as rank_in_store,
         sku_id,
         max(shoe_type) as shoe_type,
-        max(amount) as sales_amount
+        SUM(amount) as sales_amount
     from wz_dwd_sales 
     group by store_id, sku_id
 ) t

@@ -4,7 +4,7 @@ create table if not exists wz_ads_store_rank (
     store_id INT ,
     store_name VARCHAR(50),
     sales_amount DECIMAL(10, 2),
-    gross_profit DECIMAL(10, 2), -- 毛利额 计算公式 销售金额 - 成本价格 
+    gross_profit DECIMAL(10, 2), -- 毛利额 计算公式 销售金额 - 数量 × 成本单价（DWD 层现算） 
     primary key (rank_no)
 );
 
@@ -15,7 +15,7 @@ create table if not exists wz_ads_store_top3_product (
     rank_in_store INT, -- 门店内商品排名
     sku_id INT,
     shoe_type VARCHAR(50),
-    salas_amount DECIMAL(10, 2),
+    sales_amount DECIMAL(10, 2),
     primary key (store_id, rank_in_store)
 );
 
