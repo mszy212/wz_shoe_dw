@@ -156,6 +156,6 @@ FineBI 三张图之外，用 FineReport 11.5 又做了一版经营看板，把�
 - `wz_shoe/store_top3.cpt` —— TOP3 明细，SKU 在 SQL 层用 `'sku' || SKU_ID` 拼前缀
 - `wz_shoe/wz_dashboard.fvs` —— 整合看板
 
-**已知局限**：FVS 是 FineReport 的收费模块，本机未授权，预览右下角有"未注册功能"水印。截图已裁掉水印区；功能本身完整，购买授权后水印自动消失。
+**已知局限**：FVS 为收费模块，本机未授权，预览右下角有"未注册功能"水印；购买授权后自动消失。
 
-**踩坑过程**：见[FineReport 可视化踩坑手册](outputs/踩坑手册-FineReport可视化.md)。更细的排障笔记在本地 `笔记.docx`（含 gitignore，不上传）第 4 节。
+**踩坑过程**：见[FineReport 可视化踩坑手册](outputs/踩坑手册-FineReport可视化.md)。
