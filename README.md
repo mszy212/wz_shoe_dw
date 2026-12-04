@@ -134,3 +134,28 @@ SELECT (SELECT SUM(SALES_QTY) FROM WZ_SHOE.WZ_DWS_STORE_DAY),
 - 手动提交模式下，未结束的事务可能持锁，导致其他会话执行 DDL 时超时（`-6407`）。
 - `INSERT ... SELECT` 按位置填入目标列。显式写出目标列清单，并逐项核对顺序。
 - 汇总粒度要和目标主键对齐。例如按「门店 + 日期 + 店名」分组时，同店同日若有多种店名，可能产生主键相同的多行。
+
+## FineReport 经营看板（FVS）
+
+FineBI 三张图之外，用 FineReport 11.5 又做了一版经营看板，把三块内容整合到一张深色大屏。
+
+![FineReport 经营看板](docs/04_FineReport经营看板.png)
+
+**三块内容**：
+
+1. **月度退货趋势**（柱形图）——按 `stat_month` 看退货量，峰值 2026-07 共 47 件。
+2. **月度销售额趋势**（折线图）——Y 轴自定义最小值 0，消除销售额不可能为负的刻度；峰值 2025-07 为 3,530,109.18。
+3. **每店 TOP3 商品**（表格）——四家店各 3 个 SKU，按店铺内排名展示，销售额口径为该商品在该店的总销售额 SUM。
+
+**数据源**：三块均只读 ADS 层 `WZ_ADS_STORE_RANK` / `WZ_ADS_MONTH_SALES` / `WZ_ADS_STORE_TOP3_PRODUCT`，与 FineBI 版共用同一套指标口径，见[指标口径表](outputs/指标口径表.md)。
+
+**报告文件**（FineReport 设计器 reportlets 目录下）：
+
+- `wz_shoe/store_rank.cpt` —— 门店排名，第一名整行标红、千分位两位小数
+- `wz_shoe/month_sales.cpt` —— 两张趋势图，Y 轴从 0 起
+- `wz_shoe/store_top3.cpt` —— TOP3 明细，SKU 在 SQL 层用 `'sku' || SKU_ID` 拼前缀
+- `wz_shoe/wz_dashboard.fvs` —— 整合看板
+
+**已知局限**：FVS 是 FineReport 的收费模块，本机未授权，预览右下角有"未注册功能"水印。截图已裁掉水印区；功能本身完整，购买授权后水印自动消失。
+
+**踩坑过程**：见[FineReport 可视化踩坑手册](outputs/踩坑手册-FineReport可视化.md)。更细的排障笔记在本地 `笔记.docx`（含 gitignore，不上传）第 4 节。
