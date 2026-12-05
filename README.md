@@ -149,12 +149,24 @@ FineBI 三张图之外，用 FineReport 11.5 又做了一版经营看板，把�
 
 **数据源**：三块均只读 ADS 层 `WZ_ADS_STORE_RANK` / `WZ_ADS_MONTH_SALES` / `WZ_ADS_STORE_TOP3_PRODUCT`，与 FineBI 版共用同一套指标口径，见[指标口径表](outputs/指标口径表.md)。
 
-**报告文件**（FineReport 设计器 reportlets 目录下）：
+**报告文件**（源文件已归档到本仓库 `dashboards/`，可直接导入 FineReport 复现）：
 
 - `wz_shoe/store_rank.cpt` —— 门店排名，第一名整行标红、千分位两位小数
 - `wz_shoe/month_sales.cpt` —— 两张趋势图，Y 轴从 0 起
 - `wz_shoe/store_top3.cpt` —— TOP3 明细，SKU 在 SQL 层用 `'sku' || SKU_ID` 拼前缀
-- `wz_shoe/wz_dashboard.fvs` —— 整合看板
+- `dashboards/wz_pro.fvs` —— 经营分析大屏（优化版，替换早期的 `wz_dashboard.fvs`）
+
+**本版优化点**（对比初版，均已实测生效）：
+
+| 项 | 优化前 | 优化后 | 目的 |
+|---|---|---|---|
+| 图表区高度 | 254 px | 296 px | 数据区更宽松，刻度不挤 |
+| 表格位置/高度 | y=478 / 596 px | y=520 / 548 px | 消除底部大片空白 |
+| 表格列宽 | 四列等宽 | 店名 6400800 / 排名 2000000 / SKU 3200000 / 销售额 4000000（EMU） | 按内容量重新分配 |
+
+**没做成的一项**：折线图 Y 轴想加千分位（`4000000` → `4,000,000`），改 `.chart` 里的 `Format` 无效——Y 轴节点上 `commonValueFormat="true"` 会强制走通用数值格式，把自定义 `Format` 覆盖掉。这一项必须在设计器界面「坐标轴 → 数值格式」里改，XML 层改不动。如实留在此处，避免下次重复踩。
+
+FVS 本质是 zip 包（`store.json` + 各组件 `.chart`/`.ec` XML），以上改动直接在包内改数值后重新打包完成，未经过设计器 GUI。
 
 **已知局限**：FVS 为收费模块，本机未授权，预览右下角有"未注册功能"水印；购买授权后自动消失。
 
